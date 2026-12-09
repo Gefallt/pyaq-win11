@@ -4,6 +4,7 @@
 from sys import stderr
 import numpy as np
 
+print("***board.py loaded***")
 
 BSIZE = 9  # board size
 EBSIZE = BSIZE + 2  # extended board size

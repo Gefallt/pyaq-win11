@@ -10,9 +10,14 @@ __pycache__/
 *.meta
 checkpoint
 
+*.keras
+*.weights.h5
+
 # Log
 *.log
 log.txt
+*.txt
+*.csv
 
 # VSCode実行時
 tempCodeRunnerFile.py
