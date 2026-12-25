@@ -131,7 +131,10 @@ class Board(object):
             b_cpy.sg[i].lib_cnt = self.sg[i].lib_cnt
             b_cpy.sg[i].size = self.sg[i].size
             b_cpy.sg[i].v_atr = self.sg[i].v_atr
+            #>>>20261211-1
             b_cpy.sg[i].libs |= self.sg[i].libs
+            #b_cpy.sg[i].libs = self.sg[i].libs.copy()
+
         for i in range(KEEP_PREV_CNT):
             b_cpy.prev_color[i] = np.copy(self.prev_color[i])
 
@@ -141,8 +144,11 @@ class Board(object):
         b_cpy.prev_move = self.prev_move
         b_cpy.remove_cnt = self.remove_cnt
 
+        #>>>20261211-2
         for h in self.history:
             b_cpy.history.append(h)
+        #<<<b_cpy.history = self.history.copy()
+
 
     def remove(self, v):
         # remove stone group including stone at v

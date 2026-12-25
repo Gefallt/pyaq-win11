@@ -1,17 +1,29 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-  # noqa: UP009
 
-from sys import stderr, stdout, stdin
-from board import *
+from sys import stderr, stdin, stdout  # noqa: F401
+
 import numpy as np
+
+from board import *
 from search import Tree
 
-
 cmd_list = [
-    "protocol_version", "name", "version", "list_commands",
-    "boardsize", "komi", "time_settings", "time_left",
-    "clear_board", "genmove", "play", "undo",
-    "gogui-play_sequence", "showboard", "quit"
+    "protocol_version",
+    "name",
+    "version",
+    "list_commands",
+    "boardsize",
+    "komi",
+    "time_settings",
+    "time_left",
+    "clear_board",
+    "genmove",
+    "play",
+    "undo",
+    "gogui-play_sequence",
+    "showboard",
+    "quit",
 ]
 
 
@@ -62,9 +74,9 @@ def call_gtp(main_time, byoyomi, quick=False, clean=False, use_gpu=True):
             send("")
         elif include(str, "time_settings"):
             arg_list = args(str)
-            tree.main_time = arg_list[0]
+            tree.main_time = arg_list[0]  # type: ignore
             tree.left_time = tree.main_time
-            tree.byoyomi = arg_list[1]
+            tree.byoyomi = arg_list[1]  # type: ignore
         elif include(str, "time_left"):
             tree.left_time = float(args(str)[1])
         elif include(str, "clear_board"):

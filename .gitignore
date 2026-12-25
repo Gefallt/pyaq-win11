@@ -13,6 +13,8 @@ checkpoint
 *.keras
 *.weights.h5
 
+*.pt
+
 # Log
 *.log
 log.txt
@@ -25,3 +27,12 @@ tempCodeRunnerFile.py
 # 学習データ
 sgf/
 sgf-2/
+sgf-br/
+sgf-wr/
+sgf-bp/
+sgf-wp/
+sgf-etc/
+sgf-zero/
+
+# 保管用
+archive/
